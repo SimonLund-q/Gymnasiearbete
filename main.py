@@ -39,10 +39,6 @@ RUNS_PER_TEST = 50
 OUTPUT_FILE = "sorting_experiment_results.txt"
 
 
-# ------------------------------------------------------------
-# MAIN EXPERIMENT
-# ------------------------------------------------------------
-
 def run_experiment():
     with open(OUTPUT_FILE, "w") as f:
 
@@ -56,11 +52,8 @@ def run_experiment():
 
             print(f"\nRunning: {alg_name}")
 
-            # Loop through all dataset sizes
-            # Loop through all dataset sizes
             for size in LIST_SIZES:
 
-                # Limit insertion_sort and selection_sort to max size 10k
                 if alg_name in ["insertion_sort", "selection_sort"] and size > 10000:
                     f.write(f"\nList size: {size} (skipped — too large for {alg_name})\n")
                     f.write("-" * 20 + "\n")
@@ -72,28 +65,23 @@ def run_experiment():
 
                 print(f"  Size {size}...")
 
-                # Loop through dataset types
                 for dtype, generator in DATASET_TYPES.items():
                     f.write(f"  Dataset: {dtype}\n")
 
                     operations_list = []
 
-                    # Run experiment 50 times
                     for run in range(1, RUNS_PER_TEST + 1):
                         data = generator(size)
                         sorted_list, ops = algorithm(data)
 
                         operations_list.append(ops)
 
-                        # Save each run
                         f.write(f"    Run {run}: {ops} ops\n")
 
-                    # Compute statistics
                     avg_ops = statistics.mean(operations_list)
                     median_ops = statistics.median(operations_list)
                     stdev_ops = statistics.stdev(operations_list) if len(operations_list) > 1 else 0
 
-                    # Save averages
                     f.write(f"    --> Average ops: {avg_ops}\n")
                     f.write(f"    --> Median ops: {median_ops}\n")
                     f.write(f"    --> Std Dev: {stdev_ops}\n\n")

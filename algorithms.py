@@ -14,12 +14,14 @@ class Counter:
     def swap(self):
         self.ops += 1
 
+
 ## ----------------------------------------------------------------------------------------------------------------------------------
+
 
 def insertion_sort(arr):
     c = Counter()
-    a = arr[:]  # copy input
-    c.assign(len(a))  # cost of copying
+    a = arr[:]
+    c.assign(len(a))
 
     for i in range(1, len(a)):
         key = a[i]
@@ -27,8 +29,8 @@ def insertion_sort(arr):
         j = i - 1
 
         while j >= 0:
-            c.compare()         # while comparison
-            c.compare()         # compare a[j] > key
+            c.compare()
+            c.compare()
             if a[j] > key:
                 a[j + 1] = a[j]
                 c.assign()
@@ -42,7 +44,9 @@ def insertion_sort(arr):
 
     return a, c.ops
 
+
 ## ----------------------------------------------------------------------------------------------------------------------------------
+
 
 def selection_sort(arr):
     c = Counter()
@@ -67,7 +71,9 @@ def selection_sort(arr):
 
     return a, c.ops
 
+
 ## ----------------------------------------------------------------------------------------------------------------------------------
+
 
 def shell_sort(arr):
     c = Counter()
@@ -103,7 +109,9 @@ def shell_sort(arr):
 
     return a, c.ops
 
+
 ## ----------------------------------------------------------------------------------------------------------------------------------
+
 
 def heapify(a, n, i, c):
     largest = i
@@ -150,7 +158,9 @@ def heapsort(arr):
 
     return a, c.ops
 
+
 ## ----------------------------------------------------------------------------------------------------------------------------------
+
 
 def merge(left, right, c):
     merged = []
@@ -215,13 +225,14 @@ def mergesort(arr, c=None):
 
     return (merged, c.ops) if standalone else merged
 
+
 ## ----------------------------------------------------------------------------------------------------------------------------------
+
 
 def median_of_three(a, low, high, c):
     mid = (low + high) // 2
     c.assign()
 
-    # Compare low, mid, high to find the median index
     c.compare()
     if a[mid] < a[low]:
         a[low], a[mid] = a[mid], a[low]
@@ -243,10 +254,8 @@ def median_of_three(a, low, high, c):
 
 
 def partition(a, low, high, c):
-    # --- Median-of-three pivot selection ---
     pivot_index = median_of_three(a, low, high, c)
 
-    # Move pivot to the end (Lomuto style)
     a[pivot_index], a[high] = a[high], a[pivot_index]
     c.swap()
 
@@ -256,7 +265,6 @@ def partition(a, low, high, c):
     i = low - 1
     c.assign()
 
-    # Standard Lomuto partitioning
     for j in range(low, high):
         c.compare()
         c.compare()
@@ -266,7 +274,6 @@ def partition(a, low, high, c):
             a[i], a[j] = a[j], a[i]
             c.swap()
 
-    # Move pivot into its final place
     a[i + 1], a[high] = a[high], a[i + 1]
     c.swap()
 
@@ -290,8 +297,8 @@ def quicksort(arr):
 
 
 ## ----------------------------------------------------------------------------------------------------------------------------------
-
 ## gen arr shono
+
 
 def generate_sorted_list(n):
     """Return a fully sorted list of n integers."""
@@ -306,17 +313,9 @@ def generate_random_list(n):
 
 
 def generate_partially_sorted_list(n, percent_sorted=50):
-    """
-    Return a partially sorted list of n integers.
-    percent_sorted = percentage of the prefix that is sorted.
-    Example: percent_sorted=50 → first half sorted, second half random.
-    """
+    """Return a partially sorted list of n integers."""
     split = int(n * (percent_sorted / 100))
-
-    # First part: sorted
     first = list(range(split))
-
-    # Second part: random values
     second = list(range(split, n))
     random.shuffle(second)
 
